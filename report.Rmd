@@ -1,0 +1,56 @@
+---
+title: "Assignment 1 – Reactive Web Application with R Shiny"
+author: "Fairuz Akter"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+## 1. Objective
+The goal of this assignment is to apply the principles of reactive programming to create a functional web application using R Shiny. The project demonstrates dataset selection, UI/Server architecture, and version control through a public GitHub repository.
+
+## 2. Dataset
+I selected the **penguins** dataset from the `palmerpenguins` package. It contains 344 observations and 8 variables, including numeric measurements (bill length, bill depth, flipper length, body mass) and categorical variables (species, island, sex). This dataset is appropriate for reactive filtering and interactive visualization.
+
+## 3. Application Architecture (UI / Server)
+The application follows the standard Shiny structure:
+- **UI**: Built with `sidebarLayout()`, placing input controls in `sidebarPanel()` and results in `mainPanel()`.
+- **Server**: Uses a reactive expression `filtered_data()` and dynamic outputs with `renderPlot()` and `renderTable()`.
+
+## 4. Reactive Inputs
+The sidebar includes:
+- **Species selection** (checkbox group) to filter the dataset by species.
+- **X variable** (select input) to choose which numeric variable appears on the X-axis.
+- **Y variable** (select input) to choose which numeric variable appears on the Y-axis.
+- **Body mass range** (slider input) to filter observations by body mass.
+- **Regression line toggle** (checkbox) to add/remove a regression line on the scatter plot.
+
+## 5. Dynamic Outputs
+The main panel is organized in three tabs:
+1. **Scatter plot**: Updates according to selected X/Y variables and filters; regression line is optional.
+2. **Histogram**: Shows the distribution of the selected X variable after filtering.
+3. **Summary table**: Displays sample size (n) and mean/SD for selected variables after filtering.
+
+### App screenshots
+**Scatter plot view:**
+![](screenshot_scatter.png)
+
+**Histogram view:**
+![](screenshot_histogram.png)
+
+**Summary view (optional):**
+![](screenshot_summary.png)
+
+## 6. How Reactivity Works
+A reactive expression (`filtered_data`) filters the dataset using the current sidebar input values. All outputs depend on `filtered_data()`, so when the user changes any input (species, variables, slider, regression toggle), the plots and summary table update automatically. This demonstrates reactive programming.
+
+## 7. GitHub Repository
+Repository link: 
+
+Repository contents:
+- `app.R` (Shiny application code)
+- `report.pdf` (this report)
+- `README.md` (project description and run instructions)
+
+## 8. Conclusion
+This project implements a Shiny web application with a sidebar layout, reactive inputs, and dynamic outputs. The app demonstrates reactive programming clearly through interactive filtering and immediate output updates, and the work is reproducible via a public GitHub repository.
+
